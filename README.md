@@ -1,175 +1,43 @@
-# getOkay - Mental Wellness Platform
+# getOkay
 
-Website : https://get-okay.vercel.app/
+[Open getOkay](https://get-okay.vercel.app/) · [Try the typing screen](https://get-okay.vercel.app/Games)
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Next.js-14.0-black" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-18.0-blue" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5.0-blue" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.0-38B2AC" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Prisma-5.0-2D3748" alt="Prisma" />
-</div>
+getOkay brings three activities into one place: an AI conversation, a peace and mood area, and timed typing practice. You can start at the homepage and choose the activity you want rather than moving through them in order. It is a wellness app, not professional care or an emergency service.
 
-## 🌟 Overview
+## Choose an activity
 
-**getOkay** is a comprehensive mental wellness platform designed to support your mental health journey through innovative tools and personalized experiences. The platform combines AI-powered therapy, mood and peace tracking, therapeutic games, and mindful typing all in one place.
+![Public getOkay homepage with numbers pointing to sign-in and the three activity cards.](docs/images/getokay-home.jpg)
 
-## ✨ Features
+1. **Sign In / Sign Up:** use the account buttons in the upper right for your dashboard. **Start Your Journey** brings a new visitor to sign-up.
+2. **AI Therapy Chat:** the left card opens the conversation area. Responses come from an AI, not a human therapist. Avoid entering sensitive details you do not want processed.
+3. **Peace & Mood:** the middle card opens the space for reflecting on how you feel. It is separate from chat: use this card when you want the tracking interface rather than a conversation.
+4. **Mindful Typing:** the right card opens the timed typing practice. This is the route shown below; it is not a general-purpose text editor.
 
-### 🤖 AI-Powered Therapy Chatbot
-- **24/7 Availability:** Instant support anytime you need it
-- **Intelligent Conversations:** AI-driven therapeutic discussions
-- **Personalized Responses:** Guidance tailored to your needs
-- **Safe Space:** Confidential, judgment-free environment
+## Set up a typing session
 
-### 🧘‍♀️ Peace & Mood Tracking
-- **Daily Mood Logging:** Track your emotional state over time
-- **Visual Analytics:** Charts and insights for better understanding
-- **Mindfulness Exercises:** Guided meditation and breathing
-- **Progress Monitoring:** Observe your wellness journey
+![Public typing screen with numbered arrows identifying duration choices, text style and the Generate Content button.](docs/images/getokay-typing.jpg)
 
-### 🎮 Therapeutic Games
-- **Stress Relief:** Interactive activities to reduce anxiety
-- **Focus Enhancement:** Games to improve concentration
-- **Mood Boosting:** Fun activities to lift your spirits
-- **Progress Tracking:** Monitor your engagement
+1. **Pick a duration.** The choices are 15, 30, 60, 90 and 120 seconds. Choose a short interval to try the controls, or a longer interval for a sustained session.
+2. **Choose the passage style.** **Story** and **Affirmation** describe the text you will type; they are independent of the timer length.
+3. **Generate Content** requests the passage for the selected settings. On first opening the page, the center prompt is expected: there is no passage to type until content is generated. Once a passage is available, use it as the typing prompt.
 
-### ⌨️ Mindful Typing
-- **Concentration Practice:** Improve focus through typing
-- **Stress Reduction:** Rhythmic typing for relaxation
-- **Skill Development:** Enhance speed and accuracy
-- **Mindfulness Integration:** Combine typing with meditation
+Both images are real screenshots of signed-out public pages. They do not show account activity, personal conversations or mood entries.
 
-### 📊 Personal Dashboard
-- **Activity Overview:** All your wellness activities at a glance
-- **Progress Stats:** Track streaks, sessions, and improvements
-- **Quick Access:** Easy navigation to all features
-- **Recent Activity:** Keep track of your latest sessions
+## Run locally
 
-## 🚀 Technology Stack
+Use Node.js 20.9 or newer, npm, and a development PostgreSQL database. Configure `DATABASE_URL` for that database, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` for local authentication, and `GEMINI_API_KEY` for AI-backed features. Google sign-in uses your own `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Keep credentials in your local environment, not in the repository.
 
-- **Framework:** Next.js 14 (App Router)
-- **Frontend:** React 18, TypeScript
-- **Styling:** Tailwind CSS
-- **Database:** Prisma ORM with PostgreSQL
-- **Authentication:** Custom system
-- **API:** tRPC for type-safe APIs
-- **AI:** Google Gemini AI for chatbot
-
-## 📱 Project Structure
-
-```
-src/
-├── app/                    # Next.js App Router pages
-│   ├── Chatbot/           # AI therapy chatbot
-│   ├── Peace/             # Mood tracking and mindfulness
-│   ├── Games/             # Therapeutic games
-│   ├── dashboard/         # User dashboard
-│   ├── auth-redirect/     # Authentication handling
-│   └── ...
-├── components/            # Reusable UI components
-│   ├── TypingComponent/   # Mindful typing
-│   ├── ui/               # Base UI components
-│   └── ...
-├── ChatbotComponents/     # Chatbot-specific
-├── PeaceComponents/       # Mood tracking
-├── lib/                   # Utilities
-├── hooks/                 # Custom React hooks
-├── trpc/                  # tRPC setup
-└── types/                 # TypeScript types
+```bash
+git clone https://github.com/Centurykoshi/getOkay.git
+cd getOkay
+npm install
+# Set the environment variables for a development database, then:
+npx prisma migrate deploy
+npm run dev
 ```
 
-## 🛠️ Getting Started
+Visit [localhost:3000](http://localhost:3000). The development and build scripts generate the Prisma client. See the [package scripts](package.json), [database schema](prisma/schema.prisma), and [typing components](src/components/TypingComponent) for implementation details.
 
-### Prerequisites
+## Contributing
 
-- Node.js 18+
-- npm, yarn, pnpm, or bun
-- PostgreSQL database
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Centurykoshi/getOkay.git
-   cd getOkay
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   # or
-   bun install
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
-   Fill in your environment variables:
-   ```env
-   DATABASE_URL="your-postgresql-connection-string"
-   NEXTAUTH_SECRET="your-secret-key"
-   GEMINI_API_KEY="your-google-gemini-api-key"
-   ```
-
-4. **Set up the database**
-   ```bash
-   npx prisma generate
-   npx prisma migrate dev
-   ```
-
-5. **Run the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   # or
-   bun dev
-   ```
-
-6. **Open your browser**
-   Visit [http://localhost:3000](http://localhost:3000) to see the application.
-
-## 🗄️ Database Models
-
-- **User:** User accounts and profiles
-- **Chat:** Chatbot conversation history
-- **Mood:** Daily mood tracking
-- **Activity:** User activity logs
-- **Profile:** Extended user info
-
-## 🎨 Design Philosophy
-
-- **User-Centric:** Designed for mental wellness
-- **Accessibility:** Usable by everyone
-- **Privacy:** Protecting user data
-- **Evidence-Based:** Grounded in therapeutic techniques
-- **Continuous Improvement:** Updated based on feedback
-
-## 🤝 Contributing
-
-We welcome contributions! To contribute:
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  <strong>Made with ❤️ for mental wellness</strong>
-  <br />
-  <a href="https://getokay.com">getOkay.com</a>
-</div>
+Branch from the default branch, keep each change focused, and describe how the affected activity was verified when opening a pull request.
